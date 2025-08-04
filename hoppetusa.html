@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>HOPPETUSA SAMUIGA</title>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    form {
+      max-width: 400px;
+      margin: auto;
+    }
+    input, button {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>HOPPETUSA SAMUIGA – Registrering</h1>
+
+  <form id="registrationForm">
+    <input type="text" id="navn" placeholder="Navn" required>
+    <input type="text" id="adresse" placeholder="Adresse" required>
+    <input type="tel" id="telefon" placeholder="Telefonnummer" required>
+    <input type="email" id="epost" placeholder="E-post" required>
+    <button type="submit">Send og last ned Excel</button>
+  </form>
+
+  <script>
+    document.getElementById('registrationForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const navn = document.getElementById('navn').value;
+      const adresse = document.getElementById('adresse').value;
+      const telefon = document.getElementById('telefon').value;
+      const epost = document.getElementById('epost').value;
+
+      const data = [
+        ["Navn", "Adresse", "Telefonnummer", "E-post"],
+        [navn, adresse, telefon, epost]
+      ]; 
+
+      const worksheet = XLSX.utils.aoa_to_sheet(data);
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, worksheet, "Registrering");
+
+      XLSX.writeFile(workbook, "registrering.xlsx");
+    });
+  </script>
+
+</body>
+</html>
